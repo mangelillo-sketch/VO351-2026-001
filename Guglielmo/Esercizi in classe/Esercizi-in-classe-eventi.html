@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <title>Esercizi eventi</title>
+  </head>
+  <body>
+    <div class="biografia">Mi presento</div>
+    <input type="text" id="text" />
+
+    <div class="nome">Ciao</div>
+
+    <script>
+      //Aggiungere un nuovo elemento nella pagina sfruttando l’evento click(ESERCIZIO 1)//
+      /*let a = document.getElementById("biografia");
+            a.addEventListener("click", function() {
+                let nuovoElCLick = document.createElement("div");
+                let body = document.getElementsByTagName("body");
+                body[0].append(nuovoElCLick);
+            })*/
+      //Copiare il testo di input testuale e incollarlo in un div (mentre si scrive nell’input) ESERCIZIO 2//
+      let txt = document.getElementById("text");
+      txt.addEventListener("keyup", function (e) {
+        let valIn = e.target.value;
+        let nuovoDiv = document.getElementsByClassName("nome");
+        nuovoDiv[0].textContent = valIn;
+
+        console.log(valIn);
+      });
+    </script>
+  </body>
+</html>

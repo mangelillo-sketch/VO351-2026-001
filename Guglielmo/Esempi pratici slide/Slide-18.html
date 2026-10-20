@@ -1,0 +1,200 @@
+<!-- DML -->
+DATA MANIPULATION LANGUAGE.
+Un insieme di comandi informatici utilizzati per leggere, modificare e cancellare dati all'interno di un database.
+In un database relazionale ben normalizzato, i dati risiedono in tabelle separate per eliminare ridondanze.
+
+<!-- FOREIGN KEY -->
+Una foreign key (chiave esterna) è una colonna (o un gruppo di colonne) in una tabella che si collega alla chiave primaria di un'altra tabella.
+<!-- ESEMPIO -->
+CREATE TABLE clienti (
+    id   INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE ordini (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id  INT NOT NULL,
+    totale      DECIMAL(10,2) NOT NULL,
+    -- Vincolo di integrità referenziale:
+    CONSTRAINT fk_ordini_clienti
+        FOREIGN KEY (cliente_id)
+        REFERENCES clienti(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB:
+
+<!-- INNER JOIN -->
+Restituisce solo i record con corrispondenza in entramble le tabelle.
+
+<!-- ESEMPIO -->
+SELECT
+    c.nome,
+    c.cognome,
+    o.totale_importo,
+    o.stato
+FROM clienti c
+INNER JOIN ordini o
+    ON c.id = o.cliente_id
+WHERE o.stato = 'Completato'
+ORDER BY o.totale_importo DESC;
+
+Solo i clienti che hanno effettuato almeno un ordine appariranno nel risultato.
+
+<!-- LEFT JOIN -->
+Restituisce tutti i record della tabella sinistra più i corrsipondenti destra, con NULL dove non c'è corrispondenza.
+
+<!-- ESEMPIO -->
+SELECT
+    c.nome,
+    c.cognome,
+    COUNT(o.id)                    AS numero_ordini,
+    IFNULL(SUM(o.totale_importo), 0.00) AS totale_speso
+FROM clienti c
+LEFT JOIN ordini o
+    ON c.id = o.cliente_id
+GROUP BY c.id, c.nome, c.cognome
+ORDER BY totale_speso DESC;
+
+Sono due comandi SQL usati per unire i dati di due tabelle diverse in base ad un campo comune.
+
+<!-- AGGREGAZIONE E RAGGRUPPAMENTO DEI DATI -->
+Le funzioni di aggregazione trasformano insiemi di righe in valori riassuntivi, permettendo di estrarre informazioni strategiche come totali, medie e conteggi direttamente dal database.
+
+<!-- COUNT -->
+Conta il numero di righe.
+COUNT(*) conta tutte le righe; COUNT(colonna) esclude i NULL.
+
+<!-- SUM -->
+Calcola la somma dei valorici di una colonna.
+Ideale per totali di fatturato o importi.
+
+<!-- AVG -->
+Restituisce la media aritmetica dei valori.
+Utile per scontrino medio, voto medio. prezzo medio.
+
+<!-- MIN/MAX -->
+Restituiscono rispettivamente il valore più basso e quello più alto nella colonna specificata.
+
+<!-- GROUP BY -->
+La clausola GROUP BY raggruppa le righe che condividono gli stessi valori nelle colonne specificate, creando un'unica riga di riepilogo per ogni gruppo.
+<!-- ESEMPIO -->
+-- Totale speso e numero di ordini per ogni cliente
+SELECT
+    c.nome,
+    c.cognome,
+    COUNT(o.id)          AS numero_ordini,
+    SUM(o.totale_importo) AS totale_speso,
+    AVG(o.totale_importo) AS scontrino_medio
+FROM clienti c
+LEFT JOIN ordini o ON c.id = o.cliente_id
+GROUP BY c.id, c.nome, c.cognome
+ORDER BY totale_speso DESC;
+
+<!-- HAVING -->
+Where = Filtra le singole righe prima del raggruppamento.
+Having = Filtra i gruppi dopo che l'aggregazione è stata calcolata.
+<!-- ESEMPIO -->
+-- Solo i clienti che hanno speso più di €500 in totale
+SELECT
+ CONCAT(c.nome, ' ', c.cognome) AS cliente,
+ SUM(o.totale_importo) AS totale_speso
+FROM clienti c
+INNER JOIN ordini o ON c.id = o.cliente_id
+GROUP BY c.id, c.nome, c.cognome
+HAVING SUM(o.totale_importo) > 500.00
+ORDER BY totale_speso DESC;
+
+<!-- VISTE -->
+Una Vista è una query salvata nel databse che si comporta come una tabella virtuale.
+Non memorizza dati fisicamente.
+<!-- ESEMPIO -->
+CREATE OR REPLACE VIEW vista_report_vendite AS
+    SELECT
+        c.email,
+        COUNT(o.id)           AS ordini_totali,
+        SUM(o.totale_importo) AS fatturato_generato
+    FROM clienti c
+    INNER JOIN ordini o ON c.id = o.cliente_id
+    WHERE o.stato = 'Completato'
+    GROUP BY c.id, c.email;
+
+-- Utilizzo: identica a una tabella reale
+SELECT * FROM vista_report_vendite
+WHERE fatturato_generato > 200.00;
+
+<!-- STORED PROCEDURES -->
+Una Stored Procedures è un blocco di codice SQL precompilato e memorizzato nel DBMS.
+Può ricevere parametri in ingresso(IN), restituire valori(OUT), contenere logica condizionale e loop.
+<!-- ESEMPIO -->
+DELIMITER //
+CREATE PROCEDURE InserisciOrdineSicuro(
+ IN p_cliente_id INT,
+ IN p_importo DECIMAL(10,2),
+ OUT p_esito VARCHAR(100)
+)
+BEGIN
+ START TRANSACTION;
+ IF EXISTS (SELECT 1 FROM clienti WHERE id = p_cliente_id) THEN
+ INSERT INTO ordini (cliente_id, totale_importo, stato)
+ VALUES (p_cliente_id, p_importo, 'Completato');
+ COMMIT;
+ SET p_esito = 'SUCCESS: Ordine registrato.';
+ ELSE
+ ROLLBACK;
+ SET p_esito = 'ERRORE: Cliente non trovato.';
+ END IF;
+END //
+DELIMITER ;
+
+TUTTO CIÒ COMPORTA VANTAGGI IN:
+<!-- PERFORMANCE -->
+Precompilate e ottimizzate dal DBMS ad ogni creazione, riducono il parsing a ogni chiamata.
+<!-- SICUREZZA -->
+Gli utenti invocano la procedura senza accedere direttamente alle tabelle sottostanti.
+<!-- RIUSABILITÀ -->
+La stessa logica è disponibile a tutte le applicazioni che si connettono al database.
+<!-- MANUTENIBILITÀ -->
+Modificare la logica aziendale richiede un aggiornamento in un solo punto, nel DBMS.
+
+<!-- TRANSAZIONI E PROPRIETÀ ACID -->
+Una transazione è un'unità logica di lavoro composta da una o più istruzioni SQL che devono essere eseguite in modo atomico.
+Tutte le istruzioni vengono applicate con successo, oppure nessuna modifica viene salvata.
+<!-- ATOMICITÀ -->
+Tutto o niente, ogni istruzione è parte di un blocco indivisibile.
+<!-- CONSISTENZA -->
+Il database rimane in uno stato valido prima e dopo la transizione.
+<!-- ISOLAMENTO -->
+Le transazioni concorrenti non interferiscono tra loro.
+<!-- DURABILITÀ -->
+I dati confermati con COMMIT sopravvivono ai crash di sistema.
+<!-- ESEMPIO -->
+START TRANSACTION;
+
+    UPDATE conti SET saldo = saldo - 500 WHERE id = 1;
+    UPDATE conti SET saldo = saldo + 500 WHERE id = 2;
+
+-- Se tutto è andato bene:
+COMMIT;
+
+-- Oppure, in caso di errore:
+-- ROLLBACK;
+
+Il pattern ROLLBACK all'interno di un gestore di eccezioni(DECLARE EXIT HANDLER FOR SQLEXCEPTION) è il meccanismo principale per garantire sicurezza nelle stored procedure transazionali.
+
+MySQL permette di dichiarare handler che intercettano errori SQL e definiscono il comportamento da adottare.
+Nelle procedure transazionali, l'handler esegue automaticamente il ROLLBACK in caso di qualsiasi errore di database.
+<!-- ESEMPIO -->
+BEGIN
+    -- Dichiarazione dell'handler: al primo errore SQL,
+    -- esegue le istruzioni nel blocco e termina
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SET p_esito = 'ERRORE: Transazione annullata.';
+    END;
+
+    START TRANSACTION;
+    -- ... istruzioni DML ...
+    COMMIT;
+    SET p_esito = 'SUCCESS: Operazione completata.';
+END

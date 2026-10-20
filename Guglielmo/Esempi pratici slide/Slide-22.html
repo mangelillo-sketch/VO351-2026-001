@@ -1,0 +1,26 @@
+<!-- LARAVAEL -->
+Laravel è un framework per PHP.
+Si basa sull'architettura Model-View-Controller(MVC), un pattern consolidato che separa nettamente le responsabilità dell'applicazione in tre livelli distinti.
+
+<!-- MODEL -->
+Rappresenta i dati e la logica di business.
+Comunica con il database e gestisce le operazioni CRUD.
+<!-- VIEW -->
+È il livello di presentazione.
+Riceve i dati dal Controller e li mostra all'utente tramite template Blade o JSON.
+<!-- Controller -->
+Il cervello dell'operazione.
+Riceve la richiesta, interroga il Model, e decide quale View restituire.
+
+<!-- Ciclo di vita HTTP -->
+Entrata -> Kernel & Middleware -> Routing -> Controller
+
+Il kernel gestisce il bootstrap dell'applicazione e applica la pipeline di middelware.
+I middelware sono filtri che la richiesta deve attraversare prima di raggiungere il controller.
+
+<!-- ROUTER -->
+Analizza l'URL e il verbo HTTP della richiesta e la smista al controller corretto.
+È definito nei file routes/web.php e routes/api.php.
+<!-- CONTROLLER -->
+Ricevuta la richiesta, gestisce la logica di business: interroga il Model per leggere o scrivere i dati.
+Elabora la risposta e seleziona la View o il formato JSON da restituire.

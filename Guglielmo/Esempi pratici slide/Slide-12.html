@@ -93,3 +93,85 @@ removeChild() Elimina un elemento dal DOM
 
     mainDiv.appendChild(img);
 </script>
+
+Con insertBefore(nuovo_elemento, posizione)
+
+<div id="mainDiv">
+    <div class="div1">DIV 1</div>
+    <div class="div2">DIV 2</div>
+    <div class="div3">DIV 3</div>
+    <div class="div4">DIV 4</div>   
+</div>
+
+<script type="text/javascript">
+    var newItem = document.createElement("div");
+    var textNode = document.createTextNode("DIV 1_1");
+    newItem.appendChild(textNode);
+
+    var maindiv = document.getElementById("mainDiv");
+    //Aggiungo il nuovo elemento nella posizione 3
+    maindiv.insertBefore(newItem, maindiv.childNodes[2]);
+</script>
+
+Con replaceChild()
+
+<div id="mainDiv"><span>Lorem ipsum dolor sit amen</span></div>
+
+<script type="text/javascript">
+    var newItem = document.createElement("div");
+    var textNode = document.createTextNode("DIV");
+    newItem.appendChild(textNode);
+
+    var maindiv = document.getElementById("maindiv");
+    //Sostituisce il tag <span> con un tag <div>DIV</div>
+    maindiv.replaceChild(newItem, maindiv.childNodes[0]);
+</script>
+
+Con removeChild()
+
+<div id="mainDiv">
+    <span>SPAN 1</span>
+    <span>SPAN 2</span>
+    <span>SPAN 3</span>
+    <span>SPAN 4</span>
+</div>
+
+<script type="text/javascript">
+    var maindiv = document.getElementById("maindiv");
+    maindiv.removeChild(maindiv.childNodes[1]);
+</script>
+
+<!-- ANATOMIA DI UNA FUNZIONE -->
+In JavaScript, una funzione è un oggetto di "prima classe": 
+- può essere passata come argomento 
+- restituita da un'altra funzione 
+- assegnata a una variabile
+
+Function Declaration:
+<!-- ESEMPIO -->
+function saluta(nome) {
+    return "Ciao, ${nome}!";
+};
+
+Function Expression:
+<!-- ESEMPIO -->
+const saluta = function(nome) {
+    return "Ciao, ${nome}!";
+};
+
+Arrow Function(ES6+):
+<!-- ESEMPIO -->
+const saluta = (nome) => "Ciao, ${nome}!";
+
+Funzione Pura: Dato lo stesso input, restituisce sempre lo stesso output e non modifica nulla all'esterno (es. non cambia variabili globali, non scrive nel DB).
+<!-- ESEMPIO -->
+function aggiungiPura(a, b) {
+    return a+b;
+};
+
+Funzione Impura: Modifica variabili esterne o dipende da uno stato mutabile.
+<!-- ESEMPIO -->
+let totale = 0;
+function aggiungi(valore) {
+    totale += valore; //Dipende e modifica uno stato esterno
+};
