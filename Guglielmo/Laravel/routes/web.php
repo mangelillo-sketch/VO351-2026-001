@@ -6,7 +6,7 @@ use App\Http\Controllers\VideogiocoController;
 
 //Route principale
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
 
 Route::get('/saluto', function() {
@@ -29,3 +29,20 @@ Route::get('/presentazione', [StudenteController::class, 'presentazione']);
 Route::get('/videogiochi', [VideogiocoController::class, 'index']);
 
 Route::get('/videogiochi/dettaglio', [VideogiocoController::class, 'dettaglio']);
+
+Route::get('/contatti', function () {
+    return view('contatti');
+});
+
+//Route request
+Route::get('/cerca', [VideogiocoController::class, 'cerca']);
+
+Route::get('/piattaforma', [VideogiocoController::class, 'piattaforma']);
+
+//Mostra il modulo
+Route::get('/videogiochi/aggiungi', [VideogiocoController::class, 'mostraForm']);
+
+//Riceve i dati del modulo
+Route::post('/videogiochi/aggiungi', [VideogiocoController::class, 'salva']);
+
+Route::get('/api/videogioco', [VideogiocoController::class, 'dati']);

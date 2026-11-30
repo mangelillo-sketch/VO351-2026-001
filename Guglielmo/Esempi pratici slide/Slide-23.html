@@ -8,4 +8,72 @@ Senza Migrations:
 - Rollback complessi e rischiosi
 
 Con le Migrations:
-- 
+- Definizione delle tabelle in codice PHP versionato
+- Ogni modifica è tracciata e ripetibile
+- Qualsiasi ambiente si allinea con php artisan migrate
+- Rollback sicuro tramite il metodo down()
+<!-- ESEMPIO -->
+// database/migrations/2026_01_01_000000_create_articoli_table.php
+
+return new class extends Migration {
+
+ public function up(): void
+ {
+ Schema::create('articoli', function (Blueprint $table) {
+ $table->id(); // Chiave primaria auto-increment
+ $table->string('titolo'); // VARCHAR(255)
+ $table->string('slug')->unique(); // Vincolo di unicità
+ $table->text('contenuto'); // Testo lungo
+ $table->boolean('pubblicato')->default(false);
+ $table->timestamps(); // created_at e updated_at automatici
+ });
+ }
+
+ public function down(): void
+ {
+ Schema::dropIfExists('articoli'); // Rollback: elimina la tabella
+ }
+};
+
+Ogni file di migrazione contiene due metodi fondamentali: up() che applica le modifiche, e down() che le annulla.
+Laravel utilizza la classe Blueprint per definire le colonne in modo leggibile.
+
+<!-- FORM REQUEST -->
+Laravel permette di validare i dati direttamente nel controller grazie alle classi FormRequest.
+Richiest HTTP -> FormRequest -> Controller
+Se la validazione fallisce, Laravel rendirizza l'utente al form precedente.
+Il controller non viene mai eseguito con dati non validi.
+<!-- ESEMPIO -->
+// app/Http/Requests/StoreArticoloRequest.php
+
+namespace App\Http\Requests;
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreArticoloRequest extends FormRequest
+{
+ /** Autorizza la richiesta (autenticazione, permessi) */
+ public function authorize(): bool
+ {
+ return true; // Usa policy o gate per logiche complesse
+ }
+
+ /** Regole di validazione applicate ai dati in ingresso */
+ public function rules(): array
+ {
+ return [
+ 'titolo' => 'required|string|min:5|max:255',
+ 'contenuto' => 'required|string|min:10',
+ 'pubblicato' => 'nullable|boolean'
+ ];
+ }
+
+ /** Messaggi di errore personalizzati (opzionale) */
+ public function messages(): array
+ {
+ return [
+ 'titolo.required' => 'Il campo titolo è obbligatorio.',
+ 'titolo.min' => 'Il titolo deve contenere almeno 5 caratteri.',
+ 'contenuto.required' => 'Il contenuto non può essere vuoto.',
+ ];
+ }
+}

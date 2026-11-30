@@ -22,7 +22,7 @@
       txt.addEventListener("keyup", function (e) {
         let valIn = e.target.value;
         let nuovoDiv = document.getElementsByClassName("nome");
-        nuovoDiv[0].textContent = valIn;
+        nuovoDiv[0].textContent = valIn; //.innerHtml va bene lo stesso
 
         console.log(valIn);
       });
