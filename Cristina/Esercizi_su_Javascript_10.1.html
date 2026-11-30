@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+
+    <head>
+       <meta name="viewport" content="width=device-width", initial-scale="0">
+        <meta charset="UTF-8"
+        <title><h1>Il mio primo esercizio in Javascript</h1></title>
+        <p><h2>O la va o la spacca</h2></p>
+    </head>
+
+    <body>
+        <script type="text/Javascript">
+
+            // Somma di due numeri
+
+            var a = 10;
+            var b = 5;
+            var somma = a+b;
+            console.log(somma); // Per stampare il risultato a video in F12 e CONSOLE
+            alert(somma);  // apre una MASCHERINA con il risultato
+        
+
+            // Conversione delle stringhe
+
+            var c = "20";
+            var d = "30";
+            var e = "10.5";
+            var f = "15.8";
+
+            c = parseInt(c); // con il parseInt sto dicendo a javascript di convertire una stringa di testo in un numero INTERO
+            d = parseInt(d);
+            e = parseFloat(e); // con il parseFloat sto dicendo a javascript di convertire una stringa di testo in un numero DECIMALE
+            f = parseFloat(f);
+
+            console.log(c); // stampe a video dei risultati
+            console.log(d);
+            console.log(e);
+            console.log(f);
+
+            // Array misto di 10 elementi
+
+            var misto =["ciao", 10, true, 5.5, null, "cane", 20, false, undefined, "gatto"] // creo un Array misto con 10 elementi a caso fra cui anche stringhe
+            console.log(misto); // stampa a video di "misto" in console
+
+        </script>    
+    </body>
+</html>
