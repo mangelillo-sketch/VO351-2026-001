@@ -1,0 +1,90 @@
+# PalestraPro
+## Registro di utilizzo dell'Intelligenza Artificiale
+
+**Studente:** Guglielmo Ferraro
+**Progetto:** PalestraPro
+**Corso:** Full Stack Web Developer
+**Data di inizio:** 27/11/2026
+
+### Introduzione
+
+Durante lo sviluppo del progetto PalestraPro, l'intelligenza artificiale verrà utilizzata come strumento di supporto alla progettazione, all'apprendimento, alla programmazione e alla risoluzione di problemi.
+
+L'obiettivo è approfondire e consolidare le conoscenze acquisite durante il corso, mantenendo la comprensione del codice e la responsabilità delle decisioni progettuali.
+
+Le proposte generate dall'intelligenza artificiale saranno analizzate e, quando applicate, verificate personalmente.
+
+---
+
+### Intervento n. 001 — Analisi e organizzazione del progetto
+
+**Data:** 27/11/2026
+
+**Strumento utilizzato:** ChatGPT
+
+**Fase:** Analisi e progettazione preliminare.
+
+**Motivo dell'utilizzo:** Organizzare il progetto e individuare un'architettura che permetta di utilizzare le principali tecnologie affrontate durante il corso.
+
+**Richiesta effettuata:** Analizzare la traccia fornita dal docente, identificare i requisiti funzionali, selezionare le tecnologie e proporre un percorso di sviluppo adatto a uno studente principiante.
+
+**Risultato ottenuto:** Definizione preliminare dell'architettura, delle funzionalità, della struttura delle cartelle, dello schema del database e della roadmap di sviluppo.
+
+**Intervento personale:** Valutazione e approvazione delle proposte, precisazione dei requisiti del docente ed esclusione di Laravel Breeze, in quanto non affrontato durante il percorso formativo.
+
+**Codice generato:** Nessuno.
+
+### Intervento n. 002 — Progettazione UI/UX
+
+**Data:** 27/11/2026
+
+**Strumento utilizzato:** ChatGPT
+
+**Fase:** Analisi e progettazione.
+
+**Motivo dell'utilizzo:** Definire la struttura delle pagine e l'esperienza utente prima di iniziare lo sviluppo.
+
+**Richiesta e risultato:** Elaborazione della mappa di navigazione, definizione delle schermate pubbliche, dell'area socio e dell'area amministrativa. Realizzazione di prototipi dimostrativi e proposta di tre identità grafiche.
+
+**Intervento personale:** Valutazione delle proposte e scelta dell'identità grafica dell'applicazione, ancora da confermare.
+
+**Codice applicativo generato:** Nessuno. Sono stati realizzati esclusivamente prototipi dimostrativi.
+
+### Intervento n. 003 — Progettazione del database
+
+**Data:** 28/11/2026
+
+**Strumento utilizzato:** ChatGPT
+
+**Fase:** Analisi e progettazione del database.
+
+**Motivo dell'utilizzo:** Ricevere supporto nella progettazione della struttura del database e approfondire le conoscenze relative a MySQL.
+
+**Richiesta e risultato:** Progettazione guidata delle tabelle users, corsi e prenotazioni. Approfondimento dei tipi di dato, delle chiavi primarie ed esterne, dei vincoli di unicità, delle relazioni tra tabelle, dell'integrità referenziale e dei dati derivati. Definizione delle regole applicative e predisposizione della documentazione tecnica.
+
+**Intervento personale:** Partecipazione agli esercizi di progettazione e ragionamento sulle relazioni, sui vincoli e sulle regole di prenotazione.
+
+**Codice applicativo generato:** Nessuno. Sono stati utilizzati esempi SQL e simulazioni a scopo didattico.
+
+## Intervento 004 — Configurazione dell'ambiente di sviluppo e integrazione React
+
+**Data** 30/11/2026
+
+**Strumento utilizzato:** ChatGPT
+
+**Finalità dell'intervento:** Supporto nella configurazione dell'ambiente di sviluppo locale e nell'integrazione delle tecnologie previste dal progetto PalestraPro.
+
+**Attività affrontate:**
+- Configurazione dell'ambiente PHP, Composer, Node.js, npm e XAMPP.
+- Configurazione del repository Git e creazione del branch dedicato attraverso Git Worktree.
+- Installazione e configurazione di Laravel.
+- Installazione di React e integrazione con Laravel attraverso Vite.
+- Rimozione di Tailwind CSS in favore del CSS puro.
+- Verifica della comunicazione tra Blade e React.
+- Esercizio pratico sulla gestione dello stato, degli eventi e del rendering condizionale.
+- Controllo delle vulnerabilità note delle dipendenze PHP e JavaScript.
+- Verifica delle esclusioni Git e pulizia dei file temporanei.
+
+**Modalità di utilizzo dell'IA:** Assistenza didattica, spiegazione dei concetti, suggerimenti progressivi, individuazione degli errori e revisione del codice.
+
+**Contributo personale:** Esecuzione dei comandi, configurazione dei file, scrittura del componente React e verifica del funzionamento dell'ambiente di sviluppo.
