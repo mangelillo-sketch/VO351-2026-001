@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Esercizio 2</title>     /* per semplicità ho presupposto che l'utente inserisca un numero intero e positivo */
+    </head>
+    <body>
+
+        <script>
+            
+            // Chiedo all'utente di inserire un numero intero
+            let numero = parseInt(prompt("Inserisci un numero"));
+
+            // Inizializzo  il contatore delle cifre a zero
+            let contatore = 0;
+
+            // Finché il numero è maggiore di zero
+            while (numero>0) {
+                
+                // Divido il numero per dieci ed elimino i decimali
+                numero = parseInt(numero / 10);
+
+                // Incremento il contatore di una unità
+                contatore++;
+            }
+
+            // Gestisco il caso in cui il numero inserito sia uguale a zero
+            if (contatore == 0) {
+                contatore = 1;
+            }
+
+            // visualizzo il numero in cifre
+            alert("Il numero è formato da" + contatore + "cifre");
+
+        </script>
+    </body>
+</html>
