@@ -88,3 +88,17 @@ Le proposte generate dall'intelligenza artificiale saranno analizzate e, quando 
 **Modalità di utilizzo dell'IA:** Assistenza didattica, spiegazione dei concetti, suggerimenti progressivi, individuazione degli errori e revisione del codice.
 
 **Contributo personale:** Esecuzione dei comandi, configurazione dei file, scrittura del componente React e verifica del funzionamento dell'ambiente di sviluppo.
+
+## Intervento 005 — Database, Eloquent e popolamento dei dati
+
+**Data** 07/12/2026
+
+**Strumento utilizzato** ChatGPT
+
+**Obiettivo:** progettare e implementare il database di PalestraPro, definendo le relazioni tra utenti, corsi e prenotazioni.
+
+**Utilizzo dell'IA:** supporto didattico nella progettazione delle tabelle, nella comprensione delle migrazioni, dei modelli Eloquent, delle Factory e dei Seeder. L'IA ha fornito spiegazioni, esempi, esercizi progressivi e revisioni del codice, approfondendo anche la gestione delle eccezioni, delle transazioni e l'ottimizzazione delle query.
+
+**Attività svolte personalmente:** configurazione del database, scrittura delle migrazioni, dei modelli, delle relazioni, delle Factory e del Seeder, con successive correzioni guidate. Esecuzione dei controlli attraverso Laravel Tinker.
+
+**Risultato:** popolamento del database con 15 soci, 1 amministratore, 6 corsi e 30 prenotazioni valide. Verifica positiva dei conteggi, delle relazioni, dell'assenza di duplicati e del rispetto della capienza dei corsi.
