@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Esercizio 3 - 10.3 Costrutti</title> /* Per semplicità ho ipotizzato che si inserisca il primo dato come numero + piccolo del secondo inserito */
+    </head>
+    <body>
+
+        <script>
+
+            // chiedo all' utente di inserire due numeri interi
+            let a = parseInt(prompt("Inserisci il primo numero"));
+            let b = parseInt(prompt("Inserisci il secondo numero"));
+
+            // inizializzo una stringa vuota pr memorizzare i numeri primi
+            let risultato = "";
+
+            // Scorro tutti i numeri compresi tra a e b
+            for (let i = a; i <= b; i++) {
+
+                // Inizializzo il contatore dei divisori
+                let divisori = 0;
+
+                // verifico tutti i possibili divisori di i
+                for (let j = 1; j <= i; j++) {
+
+                    // controllo se il resto della divisione è 0, uso l' operatore modulo % che serve per questo, restituisce il resto di una divisione
+                    if (i % j == 0) {
+
+                        
+                        // Incremento il numero dei divisori
+                        divisori++;
+
+                    }
+                }
+
+                // se il numero ha esattamente due divisori allora è primo
+                if (divisori == 2) {
+
+                    // aggiungo il numero primo al risultato
+                    risultato = risultato + i + " ";
+
+                }
+            }
+
+            // visualizzo tutti i numeri primi trovati
+            alert("I numeri primi sono: " + risultato);
+
+
+            
+        </script>
+    </body>
+</html>

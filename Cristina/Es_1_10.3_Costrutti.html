@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Esercizio 1</title>
+    </head>
+    <body>
+
+        <script>
+            let a = parseInt(prompt("Inserisci il primo numero"));     // Chiedo all'utente di inserire il primo numero intero
+            let b = parseFloat(prompt("Inserisci il secondo numero"));     // Chiedo all'utente di inserire il secondo numero intero
+            let somma = 0;     // Dichiaro e inizializzo la variabile somma a zero
+
+            for (let i = a; i <= b; i++) {     // Ciclo for: parto da a e arrivo fino a b compreso     // Ad ogni iterazione incremento i di 1
+                somma = somma + i;     // Aggiungo il valore di i alla somma precedente
+            }
+
+            alert(somma);     // Visualizzo il risultato finale
+        </script>
+    </body>
+</html>
