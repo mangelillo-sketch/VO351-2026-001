@@ -28,3 +28,20 @@ Utilizzare HTML, CSS, JavaScript, PHP, MySQL, Laravel, Blade e React in maniera 
 Registrare i prompt significativi, le risposte dell'AI, le modifiche effettuate e le decisioni tecniche.
 
 Ogni funzionalità deve essere compresa e verificata dallo studente prima di essere considerata completata.
+
+## Documentazione e commenti del codice
+
+- Commentare il codice scritto per PalestraPro utilizzando spiegazioni chiare in lingua italiana.
+- Spiegare la finalità delle funzioni, dei metodi e dei principali blocchi logici.
+- Motivare le scelte implementative quando necessario.
+- Evitare commenti inutili, ridondanti o non aggiornati.
+- Mantenere il codice leggibile e comprensibile per uno studente.
+- Non includere Appunti.md nel versionamento.
+
+## Versionamento e Pull Request
+
+- Ogni fase di sviluppo deve essere verificata prima del commit.
+- Dopo ogni push è prevista una Pull Request per la revisione del professore.
+- Se esiste già una Pull Request aperta, verificare che sia stata aggiornata dal nuovo push.
+- Non effettuare merge senza autorizzazione.
+- Non effettuare commit o push senza autorizzazione dello studente.
