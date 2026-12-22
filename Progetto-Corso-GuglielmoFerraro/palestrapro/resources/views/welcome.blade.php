@@ -50,6 +50,23 @@
                 </nav>
             @endif
         </header>
+
+        {{-- Mostra le informazioni dell'utente in base al suo stato di autenticazione. --}}
+        @auth
+            <p>Benvenuto/a {{ Auth::user()->name }}</p>
+            <p>Ruolo: {{ Auth::user()->ruolo }}</p>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+
+                <button type="submit">Esci</button>
+            </form>
+        @endauth
+
+        @guest
+            <p>Non sei autenticato/a.</p>
+        @endguest
+
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
                 <div class="text-[13px] leading-[20px] flex-1 p-6 pb-6 lg:p-20 lg:pb-10 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">

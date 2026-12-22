@@ -45,3 +45,14 @@ Ogni funzionalità deve essere compresa e verificata dallo studente prima di ess
 - Se esiste già una Pull Request aperta, verificare che sia stata aggiornata dal nuovo push.
 - Non effettuare merge senza autorizzazione.
 - Non effettuare commit o push senza autorizzazione dello studente.
+
+## Test e qualità del codice
+
+- Eseguire i test automatizzati utilizzando un database
+  SQLite in memoria, separato dal database di sviluppo.
+- Non eseguire operazioni distruttive sul database
+  di sviluppo durante i test.
+- Verificare sia i comportamenti corretti sia i casi di errore.
+- Controllare i permessi di accesso alle funzionalità protette.
+- Utilizzare Laravel Pint per mantenere uno stile uniforme.
+- Eseguire i test prima di ogni commit.

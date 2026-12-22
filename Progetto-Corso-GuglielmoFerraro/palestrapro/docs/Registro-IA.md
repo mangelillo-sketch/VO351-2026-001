@@ -95,10 +95,43 @@ Le proposte generate dall'intelligenza artificiale saranno analizzate e, quando 
 
 **Strumento utilizzato** ChatGPT
 
-**Obiettivo:** progettare e implementare il database di PalestraPro, definendo le relazioni tra utenti, corsi e prenotazioni.
+**Obiettivo:** Progettare e implementare il database di PalestraPro, definendo le relazioni tra utenti, corsi e prenotazioni.
 
-**Utilizzo dell'IA:** supporto didattico nella progettazione delle tabelle, nella comprensione delle migrazioni, dei modelli Eloquent, delle Factory e dei Seeder. L'IA ha fornito spiegazioni, esempi, esercizi progressivi e revisioni del codice, approfondendo anche la gestione delle eccezioni, delle transazioni e l'ottimizzazione delle query.
+**Utilizzo dell'IA:** Supporto didattico nella progettazione delle tabelle, nella comprensione delle migrazioni, dei modelli Eloquent, delle Factory e dei Seeder. L'IA ha fornito spiegazioni, esempi, esercizi progressivi e revisioni del codice, approfondendo anche la gestione delle eccezioni, delle transazioni e l'ottimizzazione delle query.
 
-**Attività svolte personalmente:** configurazione del database, scrittura delle migrazioni, dei modelli, delle relazioni, delle Factory e del Seeder, con successive correzioni guidate. Esecuzione dei controlli attraverso Laravel Tinker.
+**Attività svolte personalmente:** Configurazione del database, scrittura delle migrazioni, dei modelli, delle relazioni, delle Factory e del Seeder, con successive correzioni guidate. Esecuzione dei controlli attraverso Laravel Tinker.
 
-**Risultato:** popolamento del database con 15 soci, 1 amministratore, 6 corsi e 30 prenotazioni valide. Verifica positiva dei conteggi, delle relazioni, dell'assenza di duplicati e del rispetto della capienza dei corsi.
+**Risultato:** Popolamento del database con 15 soci, 1 amministratore, 6 corsi e 30 prenotazioni valide. Verifica positiva dei conteggi, delle relazioni, dell'assenza di duplicati e del rispetto della capienza dei corsi.
+
+## Intervento 006 — Autenticazione, autorizzazione e test automatizzati
+
+**Data:** 22/12/2026
+
+**Strumento utilizzato:** ChatGPT
+
+**Obiettivo:** Implementare un sistema di autenticazione degli utenti e di autorizzazione basato sui ruoli socio e amministratore, senza utilizzare sistemi di autenticazione preconfigurati.
+
+**Utilizzo dell'IA:** Supporto didattico nella comprensione dei controller, delle richieste HTTP, delle rotte, delle direttive Blade, della validazione dei dati, dell'hashing delle password, delle sessioni, della protezione CSRF e dei middleware. Introduzione ai Feature Test, all'isolamento del database e alla simulazione temporale nei test.
+
+**Attività svolte personalmente:**
+
+- Implementazione delle rotte e del controller di autenticazione.
+- Creazione del layout Blade e dei form di registrazione e accesso.
+- Implementazione della validazione dei dati, della registrazione, del login e del logout.
+- Gestione delle sessioni e dei ruoli degli utenti.
+- Creazione e registrazione del middleware amministrativo.
+- Limitazione dei tentativi di login.
+- Scrittura ed esecuzione dei test automatizzati, con successive correzioni guidate.
+- Revisione e formattazione del codice tramite Laravel Pint.
+- Refactoring delle regole di validazione delle password
+  per consentirne il riutilizzo nei metodi di registrazione e login.
+- Implementazione di test aggiuntivi per verificare il rifiuto
+  di password non compatibili con i requisiti di bcrypt.
+
+**Modalità di utilizzo dell'IA:** Spiegazioni teoriche, esercizi progressivi, suggerimenti, esempi di codice, individuazione degli errori e revisione delle soluzioni sviluppate personalmente.
+
+**Risultato:** implementazione delle funzionalità di autenticazione
+e autorizzazione previste per questa fase, con superamento di
+15 test automatizzati, verifica positiva delle rotte,
+della formattazione del codice e della compilazione delle
+risorse frontend.
