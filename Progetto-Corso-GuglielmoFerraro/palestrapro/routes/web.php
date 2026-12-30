@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CorsoController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,3 +31,13 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+// Rotte riservate agli amministratori per la gestione dei corsi.
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::resource('corsi', CorsoController::class)
+            ->parameters(['corsi' => 'corso']);
+    });

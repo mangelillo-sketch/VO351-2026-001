@@ -135,3 +135,72 @@ e autorizzazione previste per questa fase, con superamento di
 15 test automatizzati, verifica positiva delle rotte,
 della formattazione del codice e della compilazione delle
 risorse frontend.
+
+## Intervento 007 — Diagnosi e ripristino dell'ambiente MariaDB
+
+**Data:** 23/12/2026 - 29/12/2026
+
+**Strumento utilizzato:** ChatGPT
+
+**Obiettivo:** Individuare e risolvere i problemi di avvio e connessione
+del server MariaDB nell'ambiente di sviluppo locale XAMPP.
+
+**Utilizzo dell'IA:** Supporto nella diagnosi degli errori di connessione,
+nell'analisi dei log, nella verifica dei processi e delle porte,
+nell'individuazione di problemi di integrità delle tabelle di sistema
+e nella definizione di una procedura di ripristino.
+
+**Attività svolte personalmente:**
+
+- Analisi degli errori restituiti da Laravel, MariaDB e phpMyAdmin.
+- Verifica dello stato del server attraverso il terminale.
+- Conservazione cautelativa delle precedenti copie dei dati.
+- Ripristino dell'ambiente MariaDB e ricostruzione del database di sviluppo.
+- Verifica delle connessioni e delle funzionalità dell'applicazione.
+
+**Risultato:** Ripristino dell'operatività dell'ambiente di sviluppo,
+con ricostruzione del database contenente dati di prova.
+
+## Intervento 008 — Gestione amministrativa dei corsi e test automatizzati
+
+**Data:** 30/12/2026
+
+**Strumento utilizzato:** ChatGPT
+
+**Obiettivo:** Implementare le funzionalità amministrative di visualizzazione,
+creazione, modifica ed eliminazione dei corsi, garantendo la validazione
+dei dati, il controllo degli accessi e l'integrità delle prenotazioni.
+
+**Utilizzo dell'IA:** Supporto didattico nella comprensione delle Resource
+Routes, del Route Model Binding, delle relazioni Eloquent, delle direttive
+Blade, della validazione dei dati e delle regole di business.
+Approfondimento della gestione dei metodi HTTP, della conferma delle
+operazioni tramite JavaScript e dei Feature Test di Laravel.
+
+**Attività svolte personalmente:**
+
+- Creazione del controller amministrativo dei corsi.
+- Definizione delle rotte CRUD protette dai middleware.
+- Implementazione delle viste Blade di elenco, creazione,
+  dettaglio e modifica dei corsi.
+- Visualizzazione del numero delle prenotazioni e dei posti disponibili.
+- Visualizzazione degli utenti iscritti a ciascun corso.
+- Implementazione e riutilizzo delle regole di validazione.
+- Controllo della capienza rispetto alle prenotazioni esistenti.
+- Implementazione della conferma di eliminazione tramite JavaScript.
+- Verifica della cancellazione a cascata delle prenotazioni.
+- Scrittura di 27 Feature Test dedicati alla gestione amministrativa.
+- Verifica delle autorizzazioni per ospiti, soci e amministratori.
+- Verifica della gestione delle risorse inesistenti.
+- Esecuzione dei test e formattazione del codice tramite Laravel Pint.
+
+**Modalità di utilizzo dell'IA:** Spiegazioni teoriche, esercizi
+progressivi, esempi di codice, suggerimenti implementativi,
+individuazione degli errori e revisione delle soluzioni
+sviluppate personalmente.
+
+**Risultato:** Completamento delle funzionalità amministrative
+previste per questa fase. Superamento di 42 test automatizzati
+complessivi, con 263 asserzioni, verifica positiva delle sette
+rotte CRUD protette, della formattazione del codice e della
+compilazione delle risorse frontend.
